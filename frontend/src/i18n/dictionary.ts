@@ -3,6 +3,11 @@ export interface FeatureItem {
   body: string;
 }
 
+export interface StatItem {
+  value: string;
+  label: string;
+}
+
 export interface Dictionary {
   nav: {
     home: string;
@@ -31,13 +36,24 @@ export interface Dictionary {
   };
   about: {
     title: string;
-    paragraphs: string[];
+    tagline: string;
+    pillarsTitle: string;
+    pillars: FeatureItem[];
+    stats: StatItem[];
+    storyTitle: string;
+    storyParagraphs: string[];
+    makerTitle: string;
+    makerBody: string;
+    makerLinkLabel: string;
+    ctaTitle: string;
+    ctaBody: string;
   };
   footer: {
     impressum: string;
     datenschutz: string;
     agb: string;
     copyright: string;
+    builtBy: string;
   };
   domains: {
     ai: string;

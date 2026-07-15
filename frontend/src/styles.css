@@ -2,18 +2,20 @@
 :root {
   color-scheme: light dark;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --surface-page: #f9f9f7;
-  --surface-card: #fcfcfb;
-  --surface-card-hover: #f2f2ef;
-  --text-primary: #0b0b0b;
+  --surface-page: #f8f4ee;
+  --surface-card: #fdfcf9;
+  --surface-card-hover: #f1ede4;
+  --text-primary: #12241c;
   --text-secondary: #52514e;
   --text-muted: #898781;
-  --border: rgba(11, 11, 11, 0.1);
-  --gridline: #e1e0d9;
+  --border: rgba(20, 55, 35, 0.12);
+  --gridline: #e2ddd0;
 
-  --accent: #2a78d6;
-  --accent-wash: #2a78d61a;
+  --brand-ink: #143723;
+  --accent: #1a7a4c;
+  --accent-wash: #1a7a4c1a;
 
   --status-good: #0ca30c;
   --status-good-wash: #0ca30c1a;
@@ -43,17 +45,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --surface-page: #0d0d0d;
-    --surface-card: #1a1a19;
-    --surface-card-hover: #212120;
+    --surface-page: #0d130f;
+    --surface-card: #171f19;
+    --surface-card-hover: #1e2721;
     --text-primary: #ffffff;
     --text-secondary: #c3c2b7;
     --text-muted: #898781;
-    --border: rgba(255, 255, 255, 0.1);
-    --gridline: #2c2c2a;
+    --border: rgba(180, 255, 210, 0.09);
+    --gridline: #26302a;
 
-    --accent: #3987e5;
-    --accent-wash: #3987e526;
+    --accent: #2a8f57;
+    --accent-wash: #2a8f5726;
 
     --status-good: #0ca30c;
     --status-good-wash: #0ca30c26;
@@ -76,16 +78,16 @@
 }
 
 :root[data-theme="dark"] {
-  --surface-page: #0d0d0d;
-  --surface-card: #1a1a19;
-  --surface-card-hover: #212120;
+  --surface-page: #0d130f;
+  --surface-card: #171f19;
+  --surface-card-hover: #1e2721;
   --text-primary: #ffffff;
   --text-secondary: #c3c2b7;
   --text-muted: #898781;
-  --border: rgba(255, 255, 255, 0.1);
-  --gridline: #2c2c2a;
-  --accent: #3987e5;
-  --accent-wash: #3987e526;
+  --border: rgba(180, 255, 210, 0.09);
+  --gridline: #26302a;
+  --accent: #2a8f57;
+  --accent-wash: #2a8f5726;
   --status-warning: #fab219;
   --status-warning-wash: #fab21926;
   --status-good-wash: #0ca30c26;
@@ -102,16 +104,16 @@
 }
 
 :root[data-theme="light"] {
-  --surface-page: #f9f9f7;
-  --surface-card: #fcfcfb;
-  --surface-card-hover: #f2f2ef;
-  --text-primary: #0b0b0b;
+  --surface-page: #f8f4ee;
+  --surface-card: #fdfcf9;
+  --surface-card-hover: #f1ede4;
+  --text-primary: #12241c;
   --text-secondary: #52514e;
   --text-muted: #898781;
-  --border: rgba(11, 11, 11, 0.1);
-  --gridline: #e1e0d9;
-  --accent: #2a78d6;
-  --accent-wash: #2a78d61a;
+  --border: rgba(20, 55, 35, 0.12);
+  --gridline: #e2ddd0;
+  --accent: #1a7a4c;
+  --accent-wash: #1a7a4c1a;
   --status-warning: #c98500;
   --status-warning-wash: #fab2191f;
   --status-good-wash: #0ca30c1a;
@@ -144,6 +146,14 @@ body {
 
 a {
   color: var(--accent);
+}
+
+h1,
+h2,
+h3,
+.nav-brand,
+.stat-tile .value {
+  font-family: var(--font-display);
 }
 
 ::selection {
@@ -179,10 +189,39 @@ a {
 }
 
 .nav-brand {
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 800;
   text-decoration: none;
   color: var(--text-primary);
   letter-spacing: -0.01em;
+}
+
+.nav-brand-mark,
+.footer-brand img,
+.maker-card img {
+  content: url("/brand/landai-mark.png");
+}
+
+@media (prefers-color-scheme: dark) {
+  .nav-brand-mark,
+  .footer-brand img,
+  .maker-card img {
+    content: url("/brand/landai-mark-dark.png");
+  }
+}
+
+:root[data-theme="dark"] .nav-brand-mark,
+:root[data-theme="dark"] .footer-brand img,
+:root[data-theme="dark"] .maker-card img {
+  content: url("/brand/landai-mark-dark.png");
+}
+
+.nav-brand-mark {
+  width: 22px;
+  height: 22px;
+  display: block;
 }
 
 .nav-right {
@@ -290,6 +329,32 @@ a {
   margin-top: 0.5rem;
   font-size: 0.8rem;
   opacity: 0.8;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  transition: color 0.15s var(--ease);
+}
+
+.footer-brand:hover {
+  color: var(--text-secondary);
+}
+
+.footer-brand img {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.footer-brand strong {
+  color: var(--text-primary);
+  font-weight: 700;
 }
 
 /* ---------- Scroll progress ---------- */
@@ -814,7 +879,8 @@ h1 {
 }
 
 .hero h1 {
-  font-size: 2rem;
+  font-size: 2.1rem;
+  font-weight: 800;
   letter-spacing: -0.02em;
   margin-bottom: 0.5rem;
 }
@@ -1001,15 +1067,82 @@ h1 {
   color: var(--text-secondary);
 }
 
-/* ---------- About statement page ---------- */
-.about-statement {
-  max-width: 640px;
+/* ---------- About story section ---------- */
+.about-story {
+  max-width: 680px;
 }
 
-.about-statement p {
+.about-story p {
   color: var(--text-secondary);
   line-height: 1.65;
   margin: 0 0 1.1rem;
+}
+
+/* ---------- Maker credit card ---------- */
+.maker-card {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  max-width: 680px;
+  padding: 1.15rem 1.25rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.maker-card img {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.maker-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.maker-card p {
+  margin: 0 0 0.6rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.maker-card a.maker-link {
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.maker-card a.maker-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- CTA banner ---------- */
+.cta-banner {
+  margin-top: 2.5rem;
+  padding: 2rem;
+  background: var(--accent-wash);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.cta-banner h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.cta-banner p {
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 0 auto 1.25rem;
+}
+
+.cta-banner .hero-ctas {
+  justify-content: center;
+  margin-bottom: 0;
 }
 
 .feature-grid {

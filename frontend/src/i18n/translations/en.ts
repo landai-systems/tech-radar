@@ -65,19 +65,51 @@ export const en: Dictionary = {
     ],
   },
   about: {
-    title: "Human + AI",
-    paragraphs: [
-      "Tech Radar isn't a startup, a company, or a glossy “AI-first” origin story — it's the result of a fairly ordinary evening: someone who wanted a saner way to track AI, fusion, robotics, and quantum computing progress, and Claude (an AI by Anthropic), typing along dutifully.",
-      "The division of labor went roughly like this: the human brought domain curiosity, patience, and the decisive line “are you finally done testing?” when the API budget melted faster than planned. The AI brought typing speed, a fondness for unit tests — and a remarkable talent for building the same bug twice before a real browser test finally caught it on the third try.",
-      "What came out of it is nonetheless — or precisely because of that — thoroughly tested: real Docker runs, real API calls, real screenshots in light and dark mode. No feature that merely “should probably work.”",
-      "In short: a human with a feel for what's actually novel versus merely loud, an AI with a lot of patience for refactors — and one shared goal: less hype, more signal.",
+    title: "Human + AI, against the hype",
+    tagline:
+      "Tech Radar isn't a startup or a content farm. It's a lean, independently run research tool — built by a human and an AI with one goal: better signal, less noise.",
+    pillarsTitle: "What we stand for",
+    pillars: [
+      {
+        title: "Radically transparent",
+        body: "Every finding shows its evidence type, hype risk, and reproducibility in plain sight — no black-box scoring.",
+      },
+      {
+        title: "Independent, not sponsored",
+        body: "No sponsor, no ad network, no partnership with the sources we appraise.",
+      },
+      {
+        title: "Self-hosted, fully controlled",
+        body: "Runs on a single VPS under our own control — no vendor lock-in, no third-party black-box API.",
+      },
+      {
+        title: "Fresh every day",
+        body: "The pipeline runs automatically, every day — no manual curation, no missed preprints.",
+      },
     ],
+    stats: [
+      { value: "4", label: "domains watched" },
+      { value: "24/7", label: "automated pipeline" },
+      { value: "100%", label: "self-hosted" },
+    ],
+    storyTitle: "How it came to be",
+    storyParagraphs: [
+      "Tech Radar isn't a company or a glossy “AI-first” origin story — it's the result of a fairly ordinary evening: someone who wanted a saner way to track AI, fusion, robotics, and quantum computing progress, and Claude (an AI by Anthropic), typing along dutifully.",
+      "The human brought curiosity, patience, and the decisive line “are you finally done testing?” when the API budget melted faster than planned. The AI brought typing speed, a fondness for unit tests — and a remarkable talent for building the same bug twice before a real browser test finally caught it on the third try. What came out of it is nonetheless — or precisely because of that — thoroughly tested: real Docker runs, real API calls, real screenshots in light and dark mode.",
+    ],
+    makerTitle: "Built by LandAI Systems",
+    makerBody:
+      "LandAI Systems builds agentic AI tools that automate real work — from software development (DevHands, RefactorMate) to creative assistance (InspAIre) and new forms of social verification (VERIDA). Tech Radar is our own research tool: a clean, straight furrow through the research field instead of a fog of headlines.",
+    makerLinkLabel: "LandAI Systems on GitHub",
+    ctaTitle: "Ready for less hype?",
+    ctaBody: "Check today's digest or ask the whole archive a question directly.",
   },
   footer: {
     impressum: "Legal notice",
     datenschutz: "Privacy policy",
     agb: "Terms of service",
     copyright: "© {{year}} LandAI Systems. All rights reserved.",
+    builtBy: "Built by {{name}}",
   },
   domains: {
     ai: "AI",

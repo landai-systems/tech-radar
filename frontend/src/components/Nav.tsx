@@ -11,6 +11,7 @@ export default function Nav() {
   return (
     <nav className="nav">
       <Link to="/" className="nav-brand">
+        <img src="/brand/landai-mark.png" className="nav-brand-mark" alt="" aria-hidden="true" />
         Tech Radar
       </Link>
       <div className="nav-right">

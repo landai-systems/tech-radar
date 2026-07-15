@@ -65,19 +65,51 @@ export const de: Dictionary = {
     ],
   },
   about: {
-    title: "Mensch + KI",
-    paragraphs: [
-      "Tech Radar ist keine Firma, kein Startup und keine „AI-first“-Hochglanzstory — sondern das Ergebnis eines ziemlich normalen Abends: jemand, der eine vernünftigere Art wollte, Fortschritt in KI, Fusion, Robotik und Quantencomputing zu verfolgen, und Claude (eine KI von Anthropic), die brav mitgetippt hat.",
-      "Die Arbeitsteilung war ungefähr so: Der Mensch hatte die Neugier auf das Thema, die Geduld und den entscheidenden Satz „bist du jetzt endlich mal fertig mit testen?“, als das API-Guthaben schneller schmolz als geplant. Die KI hatte die Tippgeschwindigkeit, eine Vorliebe für Unit-Tests — und die bemerkenswerte Fähigkeit, denselben Bug zweimal zu bauen, bevor ein echter Browser-Test ihn beim dritten Mal endlich gefunden hat.",
-      "Was dabei rauskam, ist trotzdem — oder gerade deshalb — gründlich getestet: echte Docker-Läufe, echte API-Calls, echte Screenshots in Hell und Dunkel. Kein Feature, das nur „sollte eigentlich funktionieren“.",
-      "Kurz gesagt: ein Mensch mit einem Gespür dafür, was wirklich neu ist statt nur laut, eine KI mit viel Geduld für Refactorings — und ein gemeinsames Ziel: weniger Hype, mehr Signal.",
+    title: "Mensch + KI, gegen den Hype",
+    tagline:
+      "Tech Radar ist kein Startup und keine Content-Farm. Es ist ein schlankes, unabhängig betriebenes Recherche-Tool — gebaut von einem Menschen und einer KI, mit einem einzigen Ziel: bessere Signale, weniger Rauschen.",
+    pillarsTitle: "Worauf wir Wert legen",
+    pillars: [
+      {
+        title: "Radikale Transparenz",
+        body: "Jeder Fund zeigt Evidenztyp, Hype-Risiko und Reproduzierbarkeit offen an — keine Blackbox-Bewertung.",
+      },
+      {
+        title: "Unabhängig, nicht gesponsert",
+        body: "Kein Sponsor, kein Werbenetzwerk, keine Partnerschaft mit den Quellen, die wir bewerten.",
+      },
+      {
+        title: "Selbst gehostet, voll kontrolliert",
+        body: "Läuft auf einem einzigen VPS unter unserer eigenen Kontrolle — kein Vendor-Lock-in, keine Blackbox-API von Dritten.",
+      },
+      {
+        title: "Täglich frisch",
+        body: "Die Pipeline läuft automatisch, jeden Tag — kein manuelles Kuratieren, keine verpassten Preprints.",
+      },
     ],
+    stats: [
+      { value: "4", label: "beobachtete Domänen" },
+      { value: "24/7", label: "automatisierte Pipeline" },
+      { value: "100%", label: "selbst gehostet" },
+    ],
+    storyTitle: "Wie es entstand",
+    storyParagraphs: [
+      "Tech Radar ist keine Firma und keine „AI-first“-Hochglanzstory — sondern das Ergebnis eines ziemlich normalen Abends: jemand, der eine vernünftigere Art wollte, Fortschritt in KI, Fusion, Robotik und Quantencomputing zu verfolgen, und Claude (eine KI von Anthropic), die brav mitgetippt hat.",
+      "Der Mensch brachte Neugier, Geduld und den entscheidenden Satz „bist du jetzt endlich fertig mit testen?“ ein, als das API-Guthaben schneller schmolz als geplant. Die KI brachte Tippgeschwindigkeit, eine Vorliebe für Unit-Tests — und ein bemerkenswertes Talent, denselben Bug zweimal zu bauen, bevor ein echter Browser-Test ihn beim dritten Mal endlich fand. Herausgekommen ist trotzdem — oder gerade deshalb — ein gründlich getestetes Produkt: echte Docker-Läufe, echte API-Calls, echte Screenshots in Hell und Dunkel.",
+    ],
+    makerTitle: "Gebaut von LandAI Systems",
+    makerBody:
+      "LandAI Systems baut agentische KI-Werkzeuge, die echte Arbeit automatisieren — von Softwareentwicklung (DevHands, RefactorMate) über kreative Unterstützung (InspAIre) bis zu neuen Formen sozialer Verifikation (VERIDA). Tech Radar ist unser eigenes Recherche-Werkzeug: eine klare, gerade Furche durchs Forschungsfeld statt eines Nebels aus Schlagzeilen.",
+    makerLinkLabel: "LandAI Systems auf GitHub",
+    ctaTitle: "Bereit für weniger Hype?",
+    ctaBody: "Sieh dir das heutige Digest an oder stell dem gesamten Archiv direkt eine Frage.",
   },
   footer: {
     impressum: "Impressum",
     datenschutz: "Datenschutzerklärung",
     agb: "AGB",
     copyright: "© {{year}} LandAI Systems. Alle Rechte vorbehalten.",
+    builtBy: "Gebaut von {{name}}",
   },
   domains: {
     ai: "KI",
