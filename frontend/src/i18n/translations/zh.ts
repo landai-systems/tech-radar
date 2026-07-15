@@ -76,6 +76,7 @@ export const zh: Dictionary = {
     impressum: "法律声明",
     datenschutz: "隐私政策",
     agb: "服务条款",
+    copyright: "© {{year}} LandAI Systems. 保留所有权利。",
   },
   domains: {
     ai: "人工智能",

@@ -77,6 +77,7 @@ export const de: Dictionary = {
     impressum: "Impressum",
     datenschutz: "Datenschutzerklärung",
     agb: "AGB",
+    copyright: "© {{year}} LandAI Systems. Alle Rechte vorbehalten.",
   },
   domains: {
     ai: "KI",

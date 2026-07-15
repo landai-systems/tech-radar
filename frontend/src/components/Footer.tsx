@@ -13,6 +13,9 @@ export default function Footer() {
         <span aria-hidden="true">·</span>
         <Link to="/agb">{t.footer.agb}</Link>
       </div>
+      <div className="footer-copyright">
+        {t.footer.copyright.replace("{{year}}", String(new Date().getFullYear()))}
+      </div>
     </footer>
   );
 }

@@ -37,6 +37,7 @@ export interface Dictionary {
     impressum: string;
     datenschutz: string;
     agb: string;
+    copyright: string;
   };
   domains: {
     ai: string;

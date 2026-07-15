@@ -286,6 +286,12 @@ a {
   flex-wrap: wrap;
 }
 
+.footer-copyright {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
 /* ---------- Scroll progress ---------- */
 .scroll-progress {
   position: fixed;
