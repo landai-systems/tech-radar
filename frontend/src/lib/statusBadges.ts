@@ -28,3 +28,26 @@ export function peerReviewBadge(raw: string, badges: Dictionary["badges"]): Badg
   };
   return map[raw] ?? FALLBACK(raw);
 }
+
+export function reproducibilityBadge(raw: string, badges: Dictionary["badges"]): BadgeSpec {
+  const map: Record<string, BadgeSpec> = {
+    code_and_data_available: { label: badges.codeAndDataAvailable, className: "badge badge-good", icon: "✓" },
+    code_available: { label: badges.codeAvailable, className: "badge badge-good", icon: "✓" },
+    promised: { label: badges.reproducibilityPromised, className: "badge badge-warning", icon: "○" },
+    not_available: { label: badges.notReproducible, className: "badge badge-critical", icon: "▲" },
+  };
+  return map[raw] ?? FALLBACK(raw);
+}
+
+const DOMAIN_CLASS: Record<string, string> = {
+  ai: "badge-domain-ai",
+  nuclear_fusion: "badge-domain-nuclear_fusion",
+  robotics: "badge-domain-robotics",
+  quantum_computing: "badge-domain-quantum_computing",
+};
+
+export function domainBadge(raw: string, domains: Dictionary["domains"]): BadgeSpec {
+  const label = (domains as unknown as Record<string, string>)[raw] ?? raw.replace(/_/g, " ");
+  const className = DOMAIN_CLASS[raw];
+  return className ? { label, className: `badge ${className}`, icon: "" } : FALLBACK(raw);
+}

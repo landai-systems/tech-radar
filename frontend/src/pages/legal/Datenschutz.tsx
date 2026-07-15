@@ -17,9 +17,9 @@ function DatenschutzDE() {
       <h2>2. Übersicht der Verarbeitungen</h2>
       <p>
         Diese Anwendung ist ein persönliches Recherche-Tool, das öffentlich zugängliche
-        wissenschaftliche Publikationen (arXiv, bioRxiv, medRxiv, PubMed, Europe PMC) einliest,
-        mithilfe eines KI-Sprachmodells zusammenfasst und als Digest bereitstellt. Es werden
-        grundsätzlich keine Konten oder Profile für Endnutzer geführt.
+        wissenschaftliche Publikationen von arXiv aus den Bereichen KI, Kernfusion, Robotik und
+        Quantencomputing einliest, mithilfe eines KI-Sprachmodells zusammenfasst und als Digest
+        bereitstellt. Es werden grundsätzlich keine Konten oder Profile für Endnutzer geführt.
       </p>
 
       <h2>3. Server-Logfiles</h2>
@@ -54,9 +54,8 @@ function DatenschutzDE() {
       <h2>5. Externe wissenschaftliche Datenquellen</h2>
       <p>
         Beim automatisierten Abruf neuer Publikationen sendet diese Anwendung Anfragen an die
-        öffentlichen Schnittstellen von arXiv, bioRxiv, medRxiv, PubMed (NCBI) und Europe PMC.
-        Dabei werden keine personenbezogenen Daten von Endnutzern dieser Anwendung an diese
-        Dienste übermittelt.
+        öffentliche Schnittstelle von arXiv. Dabei werden keine personenbezogenen Daten von
+        Endnutzern dieser Anwendung an diesen Dienst übermittelt.
       </p>
 
       <h2>6. Cookies und lokale Speicherung</h2>
@@ -105,9 +104,9 @@ function DatenschutzEN() {
       <h2>2. Overview of processing</h2>
       <p>
         This application is a personal research tool that ingests publicly available scientific
-        publications (arXiv, bioRxiv, medRxiv, PubMed, Europe PMC), summarizes them using an AI
-        language model, and provides them as a digest. No user accounts or profiles are
-        maintained for end users.
+        publications from arXiv across AI, nuclear fusion, robotics, and quantum computing,
+        summarizes them using an AI language model, and provides them as a digest. No user
+        accounts or profiles are maintained for end users.
       </p>
 
       <h2>3. Server log files</h2>
@@ -138,9 +137,9 @@ function DatenschutzEN() {
 
       <h2>5. External scientific data sources</h2>
       <p>
-        When automatically retrieving new publications, this application sends requests to the
-        public interfaces of arXiv, bioRxiv, medRxiv, PubMed (NCBI), and Europe PMC. No personal
-        data of end users of this application is transmitted to these services.
+        When automatically retrieving new publications, this application sends requests to
+        arXiv's public interface. No personal data of end users of this application is
+        transmitted to this service.
       </p>
 
       <h2>6. Cookies and local storage</h2>
@@ -187,8 +186,7 @@ function DatenschutzZH() {
 
       <h2>2. 数据处理概览</h2>
       <p>
-        本应用是一款个人研究工具，用于抓取公开可获取的科学出版物（arXiv、bioRxiv、medRxiv、PubMed、Europe
-        PMC），通过人工智能语言模型进行摘要，并以摘要（digest）形式提供。本应用不为终端用户建立账户或用户画像。
+        本应用是一款个人研究工具，用于抓取公开可获取的、来自 arXiv 的人工智能、核聚变、机器人与量子计算领域的科学出版物，通过人工智能语言模型进行摘要，并以摘要（digest）形式提供。本应用不为终端用户建立账户或用户画像。
       </p>
 
       <h2>3. 服务器日志文件</h2>
@@ -216,8 +214,7 @@ function DatenschutzZH() {
 
       <h2>5. 外部科学数据源</h2>
       <p>
-        在自动抓取新出版物时，本应用会向 arXiv、bioRxiv、medRxiv、PubMed（NCBI）及 Europe PMC
-        的公开接口发送请求。此过程中不会向这些服务传输本应用终端用户的任何个人数据。
+        在自动抓取新出版物时，本应用会向 arXiv 的公开接口发送请求。此过程中不会向该服务传输本应用终端用户的任何个人数据。
       </p>
 
       <h2>6. Cookie 与本地存储</h2>

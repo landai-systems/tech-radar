@@ -1,10 +1,10 @@
 import pytest
 
-from longevity_radar.application.budget import TokenCostBudget
-from longevity_radar.application.ports.llm import LLMResponse
-from longevity_radar.application.ports.vector_store import VectorSearchResult
-from longevity_radar.application.use_cases.answer_query import AnswerQuery
-from longevity_radar.domain.value_objects import PaperId, Source
+from tech_radar.application.budget import TokenCostBudget
+from tech_radar.application.ports.llm import LLMResponse
+from tech_radar.application.ports.vector_store import VectorSearchResult
+from tech_radar.application.use_cases.answer_query import AnswerQuery
+from tech_radar.domain.value_objects import PaperId, Source
 
 
 class FakeEmbeddings:
@@ -34,7 +34,7 @@ class FakeLLM:
 async def test_answer_query_with_no_indexed_papers_short_circuits() -> None:
     use_case = AnswerQuery(FakeEmbeddings(), FakeVectorStore([]), FakeLLM(), TokenCostBudget(10))
 
-    result = await use_case.run("What extends lifespan?")
+    result = await use_case.run("What improved qubit error rates?")
 
     assert "No indexed papers" in result.answer
     assert result.sources == []
@@ -43,12 +43,12 @@ async def test_answer_query_with_no_indexed_papers_short_circuits() -> None:
 @pytest.mark.asyncio
 async def test_answer_query_returns_answer_and_sources() -> None:
     source = VectorSearchResult(
-        paper_id=PaperId(Source.PUBMED, "1"), text="Rapamycin study excerpt", score=0.9, metadata={"title": "T"}
+        paper_id=PaperId(Source.ARXIV, "1"), text="Surface-code error correction excerpt", score=0.9, metadata={"title": "T"}
     )
     use_case = AnswerQuery(FakeEmbeddings(), FakeVectorStore([source]), FakeLLM(), TokenCostBudget(10))
 
-    result = await use_case.run("What extends lifespan?")
+    result = await use_case.run("What improved qubit error rates?")
 
     assert result.answer == "Here is the answer."
     assert len(result.sources) == 1
-    assert result.sources[0].paper_id == PaperId(Source.PUBMED, "1")
+    assert result.sources[0].paper_id == PaperId(Source.ARXIV, "1")

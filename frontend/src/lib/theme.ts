@@ -1,6 +1,6 @@
 export type ThemePreference = "system" | "light" | "dark";
 
-const STORAGE_KEY = "longevity-radar:theme";
+const STORAGE_KEY = "tech-radar:theme";
 
 export function getStoredTheme(): ThemePreference {
   const stored = localStorage.getItem(STORAGE_KEY);

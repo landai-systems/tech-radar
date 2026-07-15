@@ -2,14 +2,14 @@ from datetime import datetime, timezone
 
 import pytest
 
-from longevity_radar.application.use_cases.ingest_daily_papers import IngestDailyPapers
-from longevity_radar.domain.entities import Paper
-from longevity_radar.domain.value_objects import PaperId, Source
+from tech_radar.application.use_cases.ingest_daily_papers import IngestDailyPapers
+from tech_radar.domain.entities import Paper
+from tech_radar.domain.value_objects import PaperId, Source
 
 
-def _paper(source: Source, external_id: str, title: str = "Title") -> Paper:
+def _paper(external_id: str, title: str = "Title") -> Paper:
     return Paper(
-        id=PaperId(source, external_id),
+        id=PaperId(Source.ARXIV, external_id),
         title=title,
         abstract="abstract",
         authors=[],
@@ -19,8 +19,8 @@ def _paper(source: Source, external_id: str, title: str = "Title") -> Paper:
 
 
 class FakeSource:
-    def __init__(self, source: Source, papers: list[Paper], raise_error: bool = False) -> None:
-        self.source = source
+    def __init__(self, papers: list[Paper], raise_error: bool = False) -> None:
+        self.source = Source.ARXIV
         self._papers = papers
         self._raise_error = raise_error
 
@@ -50,7 +50,7 @@ class FakeRepository:
 
 @pytest.mark.asyncio
 async def test_ingest_skips_known_ids() -> None:
-    source = FakeSource(Source.ARXIV, [_paper(Source.ARXIV, "1"), _paper(Source.ARXIV, "2")])
+    source = FakeSource([_paper("1"), _paper("2")])
     repo = FakeRepository(known_ids={"1"})
 
     use_case = IngestDailyPapers([source], repo)
@@ -62,8 +62,8 @@ async def test_ingest_skips_known_ids() -> None:
 
 @pytest.mark.asyncio
 async def test_ingest_continues_when_one_source_fails() -> None:
-    healthy = FakeSource(Source.ARXIV, [_paper(Source.ARXIV, "1")])
-    broken = FakeSource(Source.PUBMED, [], raise_error=True)
+    healthy = FakeSource([_paper("1")])
+    broken = FakeSource([], raise_error=True)
     repo = FakeRepository()
 
     use_case = IngestDailyPapers([healthy, broken], repo)
@@ -73,11 +73,11 @@ async def test_ingest_continues_when_one_source_fails() -> None:
 
 
 @pytest.mark.asyncio
-async def test_ingest_dedupes_across_sources() -> None:
-    a = _paper(Source.BIORXIV, "bx1", "Same Title")
-    b = _paper(Source.PUBMED, "pm1", "Same Title")
-    source_a = FakeSource(Source.BIORXIV, [a])
-    source_b = FakeSource(Source.PUBMED, [b])
+async def test_ingest_dedupes_papers_seen_via_overlapping_category_queries() -> None:
+    a = _paper("2601.00001", "Same Title")
+    b = _paper("2601.00001", "Same Title")
+    source_a = FakeSource([a])
+    source_b = FakeSource([b])
     repo = FakeRepository()
 
     use_case = IngestDailyPapers([source_a, source_b], repo)

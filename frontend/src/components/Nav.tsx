@@ -11,7 +11,7 @@ export default function Nav() {
   return (
     <nav className="nav">
       <Link to="/" className="nav-brand">
-        Longevity Radar
+        Tech Radar
       </Link>
       <div className="nav-right">
         <div className="nav-links">

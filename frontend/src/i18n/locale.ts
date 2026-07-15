@@ -8,7 +8,7 @@ export const LOCALE_LABELS: Record<Locale, string> = {
   zh: "中文",
 };
 
-const STORAGE_KEY = "longevity-radar:locale";
+const STORAGE_KEY = "tech-radar:locale";
 
 function isLocale(value: string): value is Locale {
   return (LOCALES as string[]).includes(value);

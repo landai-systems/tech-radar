@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
+import { domainBadge } from "../lib/statusBadges";
 import { useI18n } from "../i18n/I18nProvider";
 
-const SOURCES = ["arXiv", "bioRxiv", "medRxiv", "PubMed", "Europe PMC"];
+const DOMAINS = ["ai", "nuclear_fusion", "robotics", "quantum_computing"] as const;
 
 function RadarMark() {
   return (
@@ -11,7 +12,7 @@ function RadarMark() {
       width="88"
       height="88"
       role="img"
-      aria-label="Longevity Radar"
+      aria-label="Tech Radar"
     >
       <circle cx="60" cy="60" r="52" className="radar-ring" />
       <circle cx="60" cy="60" r="34" className="radar-ring" />
@@ -63,29 +64,30 @@ export default function HomePage() {
       <div className="preview-card">
         <div className="preview-card-title">{t.home.previewPaper}</div>
         <div className="preview-card-meta">
-          <span className="muted">animal_model</span>
+          <span className="muted">press_release</span>
           <span className="muted">·</span>
-          <span className="muted">animal</span>
-          <span className="muted">·</span>
-          <span className="muted">n=40</span>
-          <span className="badge badge-good">
-            <span aria-hidden="true">✓</span>
-            {t.badges.peerReviewed}
-          </span>
-          <span className="badge badge-warning">
+          <span className="muted">industry_product_team</span>
+          <span className="badge badge-critical">
             <span aria-hidden="true">▲</span>
-            {t.badges.mediumHype}
+            {t.badges.notReproducible}
+          </span>
+          <span className="badge badge-critical">
+            <span aria-hidden="true">▲</span>
+            {t.badges.highHype}
           </span>
         </div>
       </div>
 
       <h2 className="section-title">{t.home.sourcesTitle}</h2>
       <div className="source-pills">
-        {SOURCES.map((source) => (
-          <span className="source-pill" key={source}>
-            {source}
-          </span>
-        ))}
+        {DOMAINS.map((domain) => {
+          const spec = domainBadge(domain, t.domains);
+          return (
+            <span className={spec.className} key={domain}>
+              {spec.label}
+            </span>
+          );
+        })}
       </div>
 
       <h2 className="section-title">{t.home.whyTitle}</h2>

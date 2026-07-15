@@ -1,7 +1,7 @@
 [project]
-name = "longevity-radar"
+name = "tech-radar"
 version = "0.1.0"
-description = "Autonomous aging/longevity research digest agent"
+description = "Autonomous tech-progress digest agent covering AI, nuclear fusion, robotics, and quantum computing"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",
@@ -35,7 +35,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/longevity_radar"]
+packages = ["src/tech_radar"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

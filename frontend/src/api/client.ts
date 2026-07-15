@@ -9,12 +9,14 @@ export interface DigestSummary {
   theme_count: number;
   generated_at: string;
   preview: string | null;
+  domains: string[];
 }
 
 export interface DigestDetail {
   digest_date: string;
   markdown: string;
   generated_at: string;
+  domains: string[];
 }
 
 export interface SourceExcerpt {

@@ -3,13 +3,13 @@ services:
     image: pgvector/pgvector:pg16
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-longevity}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-longevity}
-      POSTGRES_DB: ${POSTGRES_DB:-longevity_radar}
+      POSTGRES_USER: ${POSTGRES_USER:-techradar}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-techradar}
+      POSTGRES_DB: ${POSTGRES_DB:-tech_radar}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-longevity} -d ${POSTGRES_DB:-longevity_radar}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-techradar} -d ${POSTGRES_DB:-tech_radar}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -25,7 +25,7 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-longevity}:${POSTGRES_PASSWORD:-longevity}@db:5432/${POSTGRES_DB:-longevity_radar}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-techradar}:${POSTGRES_PASSWORD:-techradar}@db:5432/${POSTGRES_DB:-tech_radar}
     ports:
       - "127.0.0.1:${BACKEND_HOST_PORT:-8000}:8000"
 

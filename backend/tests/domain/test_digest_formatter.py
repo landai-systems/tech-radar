@@ -1,16 +1,21 @@
 from datetime import date, datetime, timezone
 
-from longevity_radar.domain.entities import (
+from tech_radar.domain.entities import (
     CriticalAppraisal,
     DigestTheme,
+    EvidenceType,
     HypeRisk,
-    ModelSystem,
     Paper,
     PeerReviewStatus,
-    StudyDesign,
+    ReproducibilityStatus,
+    ResearchOrigin,
 )
-from longevity_radar.domain.services.digest_formatter import extract_preview, render_digest_markdown
-from longevity_radar.domain.value_objects import PaperId, Source
+from tech_radar.domain.services.digest_formatter import (
+    extract_preview,
+    render_digest_markdown,
+    theme_domains,
+)
+from tech_radar.domain.value_objects import PaperId, Source, TechDomain
 
 
 def test_render_digest_markdown_empty() -> None:
@@ -18,32 +23,47 @@ def test_render_digest_markdown_empty() -> None:
     assert "No relevant papers today" in markdown
 
 
-def test_render_digest_markdown_includes_appraisal_table() -> None:
-    paper_id = PaperId(Source.PUBMED, "123")
+def test_render_digest_markdown_includes_appraisal_table_and_domain_badge() -> None:
+    paper_id = PaperId(Source.ARXIV, "2601.00001")
     paper = Paper(
         id=paper_id,
-        title="Rapamycin extends lifespan in mice",
+        title="Scaling laws for sparse transformers",
         abstract="...",
         authors=[],
         published_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
-        url="https://pubmed.ncbi.nlm.nih.gov/123/",
+        url="https://arxiv.org/abs/2601.00001",
     )
     appraisal = CriticalAppraisal(
         paper_id=paper_id,
-        study_design=StudyDesign.ANIMAL_MODEL,
-        model_system=ModelSystem.ANIMAL,
-        peer_review_status=PeerReviewStatus.PEER_REVIEWED,
+        evidence_type=EvidenceType.BENCHMARK_RESULT,
+        research_origin=ResearchOrigin.INDUSTRY_LAB,
+        reproducibility=ReproducibilityStatus.CODE_AVAILABLE,
+        peer_review_status=PeerReviewStatus.PREPRINT,
         hype_risk=HypeRisk.MEDIUM,
-        sample_size=200,
     )
-    theme = DigestTheme(title="mTOR pathway", summary="Summary text", paper_ids=[paper_id])
+    theme = DigestTheme(
+        title="Sparse attention keeps improving",
+        summary="Summary text",
+        paper_ids=[paper_id],
+        domain=TechDomain.AI,
+    )
 
     markdown = render_digest_markdown(date(2026, 1, 1), [theme], {paper_id: paper}, {paper_id: appraisal})
 
-    assert "mTOR pathway" in markdown
-    assert "Rapamycin extends lifespan in mice" in markdown
-    assert "animal_model" in markdown
-    assert "200" in markdown
+    assert "[AI] Sparse attention keeps improving" in markdown
+    assert "Scaling laws for sparse transformers" in markdown
+    assert "benchmark_result" in markdown
+    assert "code_available" in markdown
+
+
+def test_theme_domains_dedupes_and_preserves_order() -> None:
+    themes = [
+        DigestTheme(title="A", summary="", paper_ids=[], domain=TechDomain.AI),
+        DigestTheme(title="B", summary="", paper_ids=[], domain=TechDomain.ROBOTICS),
+        DigestTheme(title="C", summary="", paper_ids=[], domain=TechDomain.AI),
+    ]
+
+    assert theme_domains(themes) == [TechDomain.AI, TechDomain.ROBOTICS]
 
 
 def test_extract_preview_returns_none_when_no_themes() -> None:

@@ -1,4 +1,4 @@
-const STORAGE_KEY = "longevity-radar:read-digests";
+const STORAGE_KEY = "tech-radar:read-digests";
 
 function readSet(): Set<string> {
   try {

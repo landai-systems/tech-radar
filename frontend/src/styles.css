@@ -24,6 +24,15 @@
   --status-neutral: #898781;
   --status-neutral-wash: #8987811a;
 
+  --domain-ai: #6a5acd;
+  --domain-ai-wash: #6a5acd1a;
+  --domain-fusion: #c1440e;
+  --domain-fusion-wash: #c1440e1a;
+  --domain-robotics: #0f8b8d;
+  --domain-robotics-wash: #0f8b8d1a;
+  --domain-quantum: #a3327a;
+  --domain-quantum-wash: #a3327a1a;
+
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
@@ -54,6 +63,15 @@
     --status-critical-wash: #d03b3b26;
     --status-neutral: #898781;
     --status-neutral-wash: #89878126;
+
+    --domain-ai: #9b8cf0;
+    --domain-ai-wash: #9b8cf026;
+    --domain-fusion: #e8813f;
+    --domain-fusion-wash: #e8813f26;
+    --domain-robotics: #3fd0d2;
+    --domain-robotics-wash: #3fd0d226;
+    --domain-quantum: #e37fbe;
+    --domain-quantum-wash: #e37fbe26;
   }
 }
 
@@ -73,6 +91,14 @@
   --status-good-wash: #0ca30c26;
   --status-critical-wash: #d03b3b26;
   --status-neutral-wash: #89878126;
+  --domain-ai: #9b8cf0;
+  --domain-ai-wash: #9b8cf026;
+  --domain-fusion: #e8813f;
+  --domain-fusion-wash: #e8813f26;
+  --domain-robotics: #3fd0d2;
+  --domain-robotics-wash: #3fd0d226;
+  --domain-quantum: #e37fbe;
+  --domain-quantum-wash: #e37fbe26;
 }
 
 :root[data-theme="light"] {
@@ -91,6 +117,14 @@
   --status-good-wash: #0ca30c1a;
   --status-critical-wash: #d03b3b1a;
   --status-neutral-wash: #8987811a;
+  --domain-ai: #6a5acd;
+  --domain-ai-wash: #6a5acd1a;
+  --domain-fusion: #c1440e;
+  --domain-fusion-wash: #c1440e1a;
+  --domain-robotics: #0f8b8d;
+  --domain-robotics-wash: #0f8b8d1a;
+  --domain-quantum: #a3327a;
+  --domain-quantum-wash: #a3327a1a;
 }
 
 * {
@@ -410,6 +444,26 @@ h1 {
 .badge-critical { color: var(--status-critical); background: var(--status-critical-wash); }
 .badge-neutral { color: var(--text-secondary); background: var(--status-neutral-wash); }
 
+.badge-domain-ai { color: var(--domain-ai); background: var(--domain-ai-wash); }
+.badge-domain-nuclear_fusion { color: var(--domain-fusion); background: var(--domain-fusion-wash); }
+.badge-domain-robotics { color: var(--domain-robotics); background: var(--domain-robotics-wash); }
+.badge-domain-quantum_computing { color: var(--domain-quantum); background: var(--domain-quantum-wash); }
+
+.digest-domain-row,
+.digest-card-domains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.4rem 0 0.6rem;
+}
+
+.domain-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
 /* ---------- Digest detail / markdown ---------- */
 .digest-meta-row {
   display: flex;
@@ -525,6 +579,17 @@ h1 {
   background: var(--surface-card-hover);
   border-color: var(--accent);
   color: var(--text-primary);
+}
+
+.chip-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.chip-active:hover {
+  background: var(--accent);
+  color: #ffffff;
 }
 
 .query-form {

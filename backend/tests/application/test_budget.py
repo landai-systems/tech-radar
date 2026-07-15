@@ -1,6 +1,6 @@
 import pytest
 
-from longevity_radar.application.budget import BudgetExceededError, TokenCostBudget
+from tech_radar.application.budget import BudgetExceededError, TokenCostBudget
 
 
 def test_budget_accumulates_spend() -> None:

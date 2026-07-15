@@ -1,8 +1,8 @@
 import pytest
 
-from longevity_radar.domain.entities import Digest, Paper
-from longevity_radar.domain.value_objects import PaperId
-from longevity_radar.infrastructure.dev.mock_seed import seed_mock_data_if_enabled
+from tech_radar.domain.entities import Digest, Paper
+from tech_radar.domain.value_objects import PaperId, TechDomain
+from tech_radar.infrastructure.dev.mock_seed import seed_mock_data_if_enabled
 
 
 class FakePaperRepository:
@@ -61,6 +61,13 @@ async def test_seed_populates_when_enabled_and_empty() -> None:
     assert len(papers.saved) > 0
     assert len(digests.saved) == 1
     assert len(digests.saved[0].themes) > 0
+    seeded_domains = {theme.domain for theme in digests.saved[0].themes}
+    assert seeded_domains == {
+        TechDomain.AI,
+        TechDomain.NUCLEAR_FUSION,
+        TechDomain.ROBOTICS,
+        TechDomain.QUANTUM_COMPUTING,
+    }
 
 
 @pytest.mark.asyncio

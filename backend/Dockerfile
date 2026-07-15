@@ -25,4 +25,4 @@ RUN python -c "from fastembed import TextEmbedding; TextEmbedding(model_name='BA
 EXPOSE 8000
 
 ENTRYPOINT ["./docker-entrypoint.sh"]
-CMD ["uvicorn", "longevity_radar.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "tech_radar.main:app", "--host", "0.0.0.0", "--port", "8000"]

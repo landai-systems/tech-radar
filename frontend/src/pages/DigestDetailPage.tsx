@@ -6,6 +6,7 @@ import { api, DigestDetail } from "../api/client";
 import { enhanceDigestMarkdown } from "../lib/digestTableEnhancer";
 import { estimateReadingMinutes } from "../lib/readingTime";
 import { markDigestRead } from "../lib/readState";
+import { domainBadge } from "../lib/statusBadges";
 import { useI18n } from "../i18n/I18nProvider";
 
 function ScrollProgress() {
@@ -57,7 +58,7 @@ export default function DigestDetailPage() {
 
   useEffect(() => {
     if (digest && contentRef.current) {
-      enhanceDigestMarkdown(contentRef.current, digest.digest_date, t.tableEnhancer, t.badges);
+      enhanceDigestMarkdown(contentRef.current, digest.digest_date, t.tableEnhancer, t.badges, t.domains);
     }
   }, [digest, t]);
 
@@ -76,6 +77,18 @@ export default function DigestDetailPage() {
   return (
     <div>
       <ScrollProgress />
+      {digest.domains.length > 0 && (
+        <div className="digest-domain-row">
+          {digest.domains.map((domain) => {
+            const spec = domainBadge(domain, t.domains);
+            return (
+              <span key={domain} className={spec.className}>
+                {spec.label}
+              </span>
+            );
+          })}
+        </div>
+      )}
       <div className="digest-meta-row">
         <span>{t.digestDetail.minRead(readingMinutes)}</span>
         <span aria-hidden="true">·</span>

@@ -1,13 +1,13 @@
 from datetime import datetime, timezone
 
-from longevity_radar.domain.entities import Paper
-from longevity_radar.domain.services.dedup import dedupe_papers
-from longevity_radar.domain.value_objects import PaperId, Source
+from tech_radar.domain.entities import Paper
+from tech_radar.domain.services.dedup import dedupe_papers
+from tech_radar.domain.value_objects import PaperId, Source
 
 
-def _paper(source: Source, external_id: str, title: str, doi: str | None = None) -> Paper:
+def _paper(external_id: str, title: str, doi: str | None = None) -> Paper:
     return Paper(
-        id=PaperId(source, external_id),
+        id=PaperId(Source.ARXIV, external_id),
         title=title,
         abstract="abstract",
         authors=[],
@@ -18,23 +18,34 @@ def _paper(source: Source, external_id: str, title: str, doi: str | None = None)
 
 
 def test_dedupe_keeps_all_when_no_overlap() -> None:
-    papers = [_paper(Source.ARXIV, "1", "Title A"), _paper(Source.PUBMED, "2", "Title B")]
+    papers = [_paper("1", "Title A"), _paper("2", "Title B")]
     assert len(dedupe_papers(papers)) == 2
 
 
-def test_dedupe_by_doi_prefers_peer_reviewed_source() -> None:
-    preprint = _paper(Source.BIORXIV, "bx1", "Same paper", doi="10.1/xyz")
-    published = _paper(Source.PUBMED, "pm1", "Same paper", doi="10.1/xyz")
+def test_dedupe_by_doi_keeps_first_seen() -> None:
+    first = _paper("2601.00001", "Same paper, v1", doi="10.1/xyz")
+    second = _paper("2601.00001v2", "Same paper, v2", doi="10.1/xyz")
 
-    result = dedupe_papers([preprint, published])
+    result = dedupe_papers([first, second])
 
     assert len(result) == 1
-    assert result[0].source == Source.PUBMED
+    assert result[0].id.external_id == "2601.00001"
 
 
 def test_dedupe_by_normalized_title_when_no_doi() -> None:
-    a = _paper(Source.ARXIV, "1", "  Aging   Clocks  ")
-    b = _paper(Source.BIORXIV, "2", "aging clocks")
+    a = _paper("1", "  Scaling   Laws  ")
+    b = _paper("2", "scaling laws")
+
+    result = dedupe_papers([a, b])
+
+    assert len(result) == 1
+
+
+def test_dedupe_collapses_same_paper_returned_by_overlapping_category_queries() -> None:
+    """A single arXiv paper cross-listed under e.g. cs.AI and cs.LG can be
+    returned once per queried category; ingestion must not double-count it."""
+    a = _paper("2601.00042", "Efficient attention mechanisms")
+    b = _paper("2601.00042", "Efficient attention mechanisms")
 
     result = dedupe_papers([a, b])
 

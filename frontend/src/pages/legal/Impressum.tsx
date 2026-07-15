@@ -48,10 +48,9 @@ function ImpressumDE() {
       </p>
       <h3>Haftung für Links</h3>
       <p>
-        Diese Anwendung verlinkt auf externe wissenschaftliche Quellen (arXiv, bioRxiv, medRxiv,
-        PubMed, Europe PMC). Für die Inhalte dieser externen Seiten wird keine Haftung
-        übernommen; für den Inhalt verlinkter Seiten sind ausschließlich deren Betreiber
-        verantwortlich.
+        Diese Anwendung verlinkt auf externe wissenschaftliche Quellen (arXiv). Für die Inhalte
+        dieser externen Seiten wird keine Haftung übernommen; für den Inhalt verlinkter Seiten
+        sind ausschließlich deren Betreiber verantwortlich.
       </p>
     </>
   );
@@ -104,9 +103,9 @@ function ImpressumEN() {
       </p>
       <h3>Liability for links</h3>
       <p>
-        This application links to external scientific sources (arXiv, bioRxiv, medRxiv, PubMed,
-        Europe PMC). No liability is assumed for the content of these external sites; the
-        operators of linked sites are solely responsible for their content.
+        This application links to external scientific sources (arXiv). No liability is assumed
+        for the content of these external sites; the operators of linked sites are solely
+        responsible for their content.
       </p>
     </>
   );
@@ -151,8 +150,7 @@ function ImpressumZH() {
       </p>
       <h3>链接责任</h3>
       <p>
-        本应用链接至外部科学信息源（arXiv、bioRxiv、medRxiv、PubMed、Europe
-        PMC）。我们不对这些外部网站的内容承担责任；所链接页面的内容由其各自运营者自行负责。
+        本应用链接至外部科学信息源（arXiv）。我们不对这些外部网站的内容承担责任；所链接页面的内容由其各自运营者自行负责。
       </p>
     </>
   );

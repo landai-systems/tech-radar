@@ -2,16 +2,16 @@ from datetime import datetime, timezone
 
 import pytest
 
-from longevity_radar.application.budget import TokenCostBudget
-from longevity_radar.application.ports.llm import StructuredLLMResponse
-from longevity_radar.application.use_cases.appraise_papers import AppraiseStudies
-from longevity_radar.domain.entities import HypeRisk, Paper, StudyDesign
-from longevity_radar.domain.value_objects import PaperId, Source
+from tech_radar.application.budget import TokenCostBudget
+from tech_radar.application.ports.llm import StructuredLLMResponse
+from tech_radar.application.use_cases.appraise_papers import AppraiseStudies
+from tech_radar.domain.entities import EvidenceType, HypeRisk, Paper
+from tech_radar.domain.value_objects import PaperId, Source
 
 
 def _paper() -> Paper:
     return Paper(
-        id=PaperId(Source.PUBMED, "1"),
+        id=PaperId(Source.ARXIV, "1"),
         title="Title",
         abstract="Abstract",
         authors=[],
@@ -31,10 +31,11 @@ class FakeLLM:
 @pytest.mark.asyncio
 async def test_appraise_maps_structured_response() -> None:
     data = {
-        "study_design": "rct",
-        "model_system": "human",
-        "peer_review_status": "peer_reviewed",
-        "sample_size": 50,
+        "evidence_type": "benchmark_result",
+        "research_origin": "industry_lab",
+        "reproducibility": "code_available",
+        "peer_review_status": "preprint",
+        "scale_or_hardware_claim": "175B parameters",
         "conflicts_of_interest": None,
         "hype_risk": "low",
         "notes": "ok",
@@ -43,8 +44,8 @@ async def test_appraise_maps_structured_response() -> None:
 
     [appraisal] = await use_case.run([_paper()])
 
-    assert appraisal.study_design == StudyDesign.RCT
-    assert appraisal.sample_size == 50
+    assert appraisal.evidence_type == EvidenceType.BENCHMARK_RESULT
+    assert appraisal.scale_or_hardware_claim == "175B parameters"
     assert appraisal.hype_risk == HypeRisk.LOW
 
 
@@ -54,5 +55,5 @@ async def test_appraise_falls_back_gracefully_when_tool_use_missing() -> None:
 
     [appraisal] = await use_case.run([_paper()])
 
-    assert appraisal.study_design == StudyDesign.UNKNOWN
+    assert appraisal.evidence_type == EvidenceType.UNKNOWN
     assert appraisal.hype_risk == HypeRisk.MEDIUM

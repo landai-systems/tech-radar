@@ -38,6 +38,13 @@ export interface Dictionary {
     datenschutz: string;
     agb: string;
   };
+  domains: {
+    ai: string;
+    nuclear_fusion: string;
+    robotics: string;
+    quantum_computing: string;
+    allDomains: string;
+  };
   digestList: {
     title: string;
     loadError: string;
@@ -46,6 +53,8 @@ export interface Dictionary {
     themes: (count: number) => string;
     statArchived: string;
     statThemes: string;
+    filterHint: string;
+    noneInDomain: string;
   };
   digestDetail: {
     loadError: string;
@@ -62,6 +71,10 @@ export interface Dictionary {
     lowHype: string;
     mediumHype: string;
     highHype: string;
+    codeAndDataAvailable: string;
+    codeAvailable: string;
+    reproducibilityPromised: string;
+    notReproducible: string;
   };
   query: {
     title: string;

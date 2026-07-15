@@ -2,16 +2,16 @@ from datetime import date, datetime, timezone
 
 import pytest
 
-from longevity_radar.application.budget import TokenCostBudget
-from longevity_radar.application.ports.llm import StructuredLLMResponse
-from longevity_radar.application.use_cases.generate_digest import GenerateDigest
-from longevity_radar.domain.entities import Paper
-from longevity_radar.domain.value_objects import PaperId, Source
+from tech_radar.application.budget import TokenCostBudget
+from tech_radar.application.ports.llm import StructuredLLMResponse
+from tech_radar.application.use_cases.generate_digest import GenerateDigest
+from tech_radar.domain.entities import Paper
+from tech_radar.domain.value_objects import PaperId, Source, TechDomain
 
 
 def _paper(external_id: str, title: str) -> Paper:
     return Paper(
-        id=PaperId(Source.PUBMED, external_id),
+        id=PaperId(Source.ARXIV, external_id),
         title=title,
         abstract="abstract",
         authors=[],
@@ -29,16 +29,38 @@ class FakeLLM:
 
 
 @pytest.mark.asyncio
-async def test_generate_digest_maps_structured_themes() -> None:
+async def test_generate_digest_maps_structured_themes_with_domain() -> None:
     papers = [_paper("1", "Paper A"), _paper("2", "Paper B")]
-    data = {"themes": [{"title": "Theme 1", "summary": "Summary", "paper_indices": [0, 1], "hype_flags": []}]}
+    data = {
+        "themes": [
+            {
+                "title": "Theme 1",
+                "domain": "quantum_computing",
+                "summary": "Summary",
+                "paper_indices": [0, 1],
+                "hype_flags": [],
+            }
+        ]
+    }
     use_case = GenerateDigest(FakeLLM(data), TokenCostBudget(10))
 
     digest = await use_case.run(date(2026, 1, 1), papers, {})
 
     assert len(digest.themes) == 1
     assert digest.themes[0].title == "Theme 1"
+    assert digest.themes[0].domain == TechDomain.QUANTUM_COMPUTING
     assert len(digest.themes[0].paper_ids) == 2
+
+
+@pytest.mark.asyncio
+async def test_generate_digest_defaults_to_ai_domain_on_invalid_value() -> None:
+    papers = [_paper("1", "Paper A")]
+    data = {"themes": [{"title": "T", "domain": "not-a-real-domain", "summary": "S", "paper_indices": [0]}]}
+    use_case = GenerateDigest(FakeLLM(data), TokenCostBudget(10))
+
+    digest = await use_case.run(date(2026, 1, 1), papers, {})
+
+    assert digest.themes[0].domain == TechDomain.AI
 
 
 @pytest.mark.asyncio

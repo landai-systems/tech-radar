@@ -2,8 +2,14 @@
 
 Revision ID: 0001
 Revises:
-Create Date: 2026-07-07
+Create Date: 2026-07-15
 
+Tech Radar's initial schema. `papers.source` is currently always "arxiv"
+(the sole ingestion source); it is kept as a column rather than dropped so
+additional sources can be added later without a breaking migration. Tech
+domain (AI / nuclear fusion / robotics / quantum computing) is not a paper
+column: a paper can span domains, and per-cluster domain assignment lives
+in `digests.themes_json`, produced at synthesis time.
 """
 from __future__ import annotations
 
